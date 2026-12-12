@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Organize product screens as TanStack file-based routes and shared React modules; keep prototype-only profile and interaction data in browser storage so core flows do not depend on a server.
