@@ -91,7 +91,7 @@ export function SkillverseShell() {
       <header className="site-header sticky top-0 z-40 border-b border-border/80">
         <div className="mx-auto flex h-[4.25rem] max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
           <Link className="brand-lockup shrink-0" to="/" aria-label="SKILLVERSE home">
-            <span className="brand-mark"><Sparkles size={16} aria-hidden="true" /></span>
+            <img className="brand-logo" src="/__l5e/assets-v1/fa42854c-84bc-466d-a008-b2fd9ea959df/skillverse-logo.jpg" alt="" />
             <span className="font-display text-lg font-semibold tracking-normal">SKILLVERSE</span>
           </Link>
 
@@ -272,7 +272,7 @@ export function SkillverseShell() {
         <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Link className="brand-lockup" to="/">
-              <span className="brand-mark"><Sparkles size={15} aria-hidden="true" /></span>
+              <img className="brand-logo brand-logo--footer" src="/__l5e/assets-v1/fa42854c-84bc-466d-a008-b2fd9ea959df/skillverse-logo.jpg" alt="" />
               <span className="font-display text-base font-semibold">SKILLVERSE</span>
             </Link>
             <p className="mt-2 text-xs text-muted-foreground">Your Skills. Your Ideas. Your World.</p>
@@ -282,7 +282,10 @@ export function SkillverseShell() {
             <Link className="footer-link" to="/" hash="opportunities">Opportunities</Link>
             <Link className="footer-link" to="/" hash="team">Team TRAVIX</Link>
           </div>
-          <p className="text-xs text-muted-foreground">A student prototype · NEEV Innovation Project · Class XI-D</p>
+          <div className="flex items-center gap-3">
+            <img className="travix-logo" src="/__l5e/assets-v1/76b1879e-ce6c-4269-9b8c-adca73ac7858/team-travix-logo.jpg" alt="Team TRAVIX logo" />
+            <p className="text-xs text-muted-foreground">A student prototype · NEEV Innovation Project · Class XI-D</p>
+          </div>
         </div>
       </footer>
 
