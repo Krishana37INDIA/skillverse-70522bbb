@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "A connected space to learn, showcase your talent, test ideas and find collaborators.",
       },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Team TRAVIX" },
       { property: "og:title", content: "SKILLVERSE — Your Skills. Your Ideas. Your World." },
       {
         property: "og:description",
@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      
     ],
     links: [
       {
@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/__l5e/assets-v1/fa42854c-84bc-466d-a008-b2fd9ea959df/skillverse-logo.jpg", type: "image/jpeg" },
     ],
   }),
   shellComponent: RootShell,
