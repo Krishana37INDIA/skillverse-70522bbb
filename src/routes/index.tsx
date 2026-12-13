@@ -15,6 +15,13 @@ import {
   Sparkles,
   UsersRound,
   Workflow,
+  BookOpen,
+  Award,
+  CalendarDays,
+  ShieldCheck,
+  Target,
+  Zap,
+  Users,
 } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -23,6 +30,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { readSavedIds, toggleSavedId, writeSavedIds } from "@/lib/skillverse-state";
+import { skillverseModules } from "@/lib/skillverse-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -281,6 +289,63 @@ function Index() {
         </div>
       </section>
 
+      <section className="px-5 py-10 sm:px-8 lg:px-12" aria-label="How SKILLVERSE works">
+        <div className="journey-panel mx-auto max-w-7xl p-5 sm:p-8">
+          <div className="mb-7 text-center">
+            <p className="section-kicker">A simple path forward</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-foreground sm:text-3xl">From potential to progress.</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: "Discover", detail: "Find skills, people and possibilities.", Icon: Compass, tone: "cyan" },
+              { label: "Connect", detail: "Meet collaborators with shared goals.", Icon: Users, tone: "violet" },
+              { label: "Create", detail: "Shape ideas into projects and prototypes.", Icon: Lightbulb, tone: "amber" },
+              { label: "Grow", detail: "Learn, share progress and find opportunities.", Icon: Rocket, tone: "mint" },
+            ].map(({ label, detail, Icon, tone }, index) => (
+              <div className="journey-step" key={label}>
+                <div className={`journey-icon journey-icon--${tone}`}><Icon size={21} aria-hidden="true" /></div>
+                <div className="mt-4 flex items-center gap-2">
+                  <span className="journey-number">0{index + 1}</span>
+                  <h3 className="font-display text-lg font-semibold text-foreground">{label}</h3>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12" id="modules">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="section-kicker">Explore the full platform</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">More than six features. One ecosystem.</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">A wider look at the tools SKILLVERSE brings together, from discovering talent to building safer communities.</p>
+            </div>
+            <span className="module-count"><Sparkles size={14} aria-hidden="true" /> 20 connected modules</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {skillverseModules.map(({ id, number, title, summary, status, Icon, group }) => (
+              <article className="module-card" key={id}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="module-icon"><Icon size={19} strokeWidth={1.8} aria-hidden="true" /></div>
+                  <span className="module-number">{number}</span>
+                </div>
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[.16em] text-primary">{group}</p>
+                <h3 className="mt-2 font-display text-base font-semibold text-foreground">{title}</h3>
+                <p className="mt-2 min-h-[3.5rem] text-xs leading-5 text-muted-foreground">{summary}</p>
+                <div className="mt-4 flex items-center gap-2 border-t border-border/70 pt-3">
+                  <span className="module-status-dot" />
+                  <span className="text-[10px] text-muted-foreground">{status}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">Module descriptions and sample statuses are part of the prototype. Features requiring real accounts, moderation or external services are not represented as live services.</p>
+        </div>
+      </section>
+
       <section className="discovery-band px-5 py-16 sm:px-8 sm:py-20 lg:px-12" id="opportunities">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="max-w-md">
@@ -471,6 +536,7 @@ function Index() {
         <div className="mx-auto max-w-7xl border-t border-border/70 pt-12">
           <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
             <div>
+              <img className="team-brand-logo mb-6" src="/__l5e/assets-v1/76b1879e-ce6c-4269-9b8c-adca73ac7858/team-travix-logo.jpg" alt="Team TRAVIX" />
               <p className="section-kicker">The people behind the project</p>
               <h2 className="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">
                 Meet Team TRAVIX.
