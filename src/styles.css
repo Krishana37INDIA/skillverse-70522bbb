@@ -286,3 +286,18 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Feedback form polish */
+#feedback select:focus-visible,
+#feedback textarea:focus-visible,
+#feedback input:focus-visible {
+  outline: 2px solid var(--sv-cyan);
+  outline-offset: 2px;
+}
+#feedback form {
+  box-shadow: 0 24px 70px -48px color-mix(in oklab, var(--sv-cyan) 45%, transparent);
+}
+#feedback form button {
+  box-shadow: 0 10px 28px -18px var(--sv-cyan);
+}
