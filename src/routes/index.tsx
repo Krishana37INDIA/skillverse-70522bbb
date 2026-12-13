@@ -16,7 +16,7 @@ import {
   UsersRound,
   Workflow,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -144,6 +144,10 @@ const team = [
 function Index() {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All");
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [feedbackRating, setFeedbackRating] = useState("5");
+  const [feedbackFeature, setFeedbackFeature] = useState("Talent Marketplace");
+  const [feedbackChallenge, setFeedbackChallenge] = useState("");
+  const [feedbackIntent, setFeedbackIntent] = useState("Definitely");
   const visibleOpportunities = useMemo(
     () =>
       opportunities.filter(
@@ -155,6 +159,26 @@ function Index() {
   useEffect(() => {
     setSavedIds(readSavedIds());
   }, []);
+
+  const submitFeedback = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const submission = {
+      rating: feedbackRating,
+      feature: feedbackFeature,
+      challenge: feedbackChallenge.trim(),
+      intent: feedbackIntent,
+      submittedAt: new Date().toISOString(),
+    };
+    try {
+      const previous = JSON.parse(window.localStorage.getItem("skillverse-feedback") || "[]");
+      const entries = Array.isArray(previous) ? previous : [];
+      window.localStorage.setItem("skillverse-feedback", JSON.stringify([...entries, submission]));
+      setFeedbackChallenge("");
+      toast.success("Thank you — your feedback is saved in this browser demo.");
+    } catch {
+      toast.error("This browser could not save your feedback. No data was sent.");
+    }
+  };
 
   const toggleSaved = (id: string, title: string) => {
     const updatedIds = toggleSavedId(savedIds, id);
@@ -388,6 +412,58 @@ function Index() {
           <Button asChild className="shrink-0" variant="outline">
             <Link to="/" hash="ecosystem">See how it connects <ArrowRight aria-hidden="true" /></Link>
           </Button>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12" id="feedback">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="max-w-md">
+            <p className="section-kicker">Help shape what comes next</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-foreground sm:text-4xl">
+              Your feedback matters.
+            </h2>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              Tell us what would make SKILLVERSE more useful. This is a prototype feedback form:
+              responses stay in this browser and are not sent to a server.
+            </p>
+            <span className="mt-5 inline-flex rounded-full border border-border px-3 py-1 text-[11px] font-medium text-muted-foreground">
+              LOCAL DEMO · PRIVATE TO THIS BROWSER
+            </span>
+          </div>
+          <form className="rounded-xl border border-border bg-card p-5 sm:p-7" onSubmit={submitFeedback}>
+            <div className="grid gap-6">
+              <label className="grid gap-2 text-sm font-medium text-foreground">
+                1. How useful do you think SKILLVERSE would be for students and young creators?
+                <select className="h-11 rounded-md border border-input bg-background px-3 text-sm" onChange={(event) => setFeedbackRating(event.target.value)} value={feedbackRating}>
+                  {[1, 2, 3, 4, 5].map((rating) => <option key={rating} value={rating}>{rating} {rating === 1 ? "— Not useful" : rating === 5 ? "— Extremely useful" : ""}</option>)}
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm font-medium text-foreground">
+                2. Which SKILLVERSE feature interests you the most?
+                <select className="h-11 rounded-md border border-input bg-background px-3 text-sm" onChange={(event) => setFeedbackFeature(event.target.value)} value={feedbackFeature}>
+                  {["Talent Marketplace", "TRAVIX Connect", "Idea Validation Lab", "Startup Launchpad", "Skill Academy", "Opportunity Hub"].map((feature) => <option key={feature}>{feature}</option>)}
+                </select>
+              </label>
+              <label className="grid gap-2 text-sm font-medium text-foreground">
+                3. What is the biggest challenge you face while finding collaborators or opportunities?
+                <textarea className="min-h-24 resize-y rounded-md border border-input bg-background px-3 py-2 text-sm font-normal" maxLength={500} onChange={(event) => setFeedbackChallenge(event.target.value)} placeholder="Share a challenge (optional details)…" value={feedbackChallenge} />
+              </label>
+              <fieldset className="grid gap-3">
+                <legend className="text-sm font-medium text-foreground">4. Would you use or recommend SKILLVERSE if it becomes fully functional?</legend>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {["Definitely", "Maybe", "Not Sure", "No"].map((choice) => (
+                    <label className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs transition-colors ${feedbackIntent === choice ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground"}`} key={choice}>
+                      <input checked={feedbackIntent === choice} className="accent-current" name="feedback-intent" onChange={() => setFeedbackIntent(choice)} type="radio" value={choice} />
+                      {choice}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <button className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:opacity-90" type="submit">
+                Submit feedback <ArrowRight aria-hidden="true" size={16} />
+              </button>
+            </div>
+          </form>
         </div>
       </section>
 
