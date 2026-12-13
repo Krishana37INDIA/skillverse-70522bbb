@@ -15,12 +15,6 @@ import {
   Sparkles,
   UsersRound,
   Workflow,
-  BookOpen,
-  Award,
-  CalendarDays,
-  ShieldCheck,
-  Target,
-  Zap,
   Users,
 } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
