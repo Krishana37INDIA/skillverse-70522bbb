@@ -340,7 +340,6 @@ export const moduleSamples: Record<string, SampleListing[]> = {
     { id: "swap-1", title: "Aarav ↔ Mira", description: "Aarav can teach graphic design and wants to learn video editing; Mira offers video editing and wants design practice.", category: "Design · Video", meta: "Potential match based on shared interests", badge: "Sample match" },
     { id: "swap-2", title: "Kabir ↔ Nisha", description: "Kabir can teach basic web prototyping and wants presentation practice; Nisha offers storytelling and wants to learn web basics.", category: "Web · Communication", meta: "Potential match based on shared interests", badge: "Sample match" },
   ],
-  pitches: [],
 };
 
 export function getSkillverseModule(moduleId: string): SkillverseModule | undefined {
