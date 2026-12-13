@@ -23,6 +23,7 @@ import {
 
 const navItems = [
   { label: "Ecosystem", hash: "ecosystem" },
+  { label: "Modules", hash: "modules" },
   { label: "Talent", hash: "talent" },
   { label: "Opportunities", hash: "opportunities" },
   { label: "Community", hash: "community" },
@@ -31,6 +32,7 @@ const navItems = [
 
 const searchItems = [
   { name: "Talent marketplace", type: "Pillar", description: "Skills, portfolios and services" },
+  { name: "20 connected modules", type: "Explore", description: "Browse the full SKILLVERSE ecosystem" },
   { name: "Startup launchpad", type: "Pillar", description: "Early ideas and collaborators" },
   { name: "Idea validation", type: "Pillar", description: "Surveys and early feedback" },
   { name: "Skill academy", type: "Pillar", description: "Learn and teach" },
@@ -279,6 +281,7 @@ export function SkillverseShell() {
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
             <Link className="footer-link" to="/" hash="ecosystem">Ecosystem</Link>
+            <Link className="footer-link" to="/" hash="modules">All modules</Link>
             <Link className="footer-link" to="/" hash="opportunities">Opportunities</Link>
             <Link className="footer-link" to="/" hash="team">Team TRAVIX</Link>
           </div>
