@@ -1,5 +1,5 @@
 import { Link, Outlet } from "@tanstack/react-router";
-import { ArrowUpRight, Bell, LogOut, Menu, Search, Sparkles } from "lucide-react";
+import { ArrowUpRight, Bell, LogOut, Menu, Search } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
